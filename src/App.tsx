@@ -1,5 +1,5 @@
 import { FormEvent, ReactNode, useEffect, useState } from "react";
-import { Link, Route, Routes, useParams } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useParams } from "react-router-dom";
 import {
   callNext,
   getPatient,
@@ -43,19 +43,26 @@ function useQueue() {
   return { queue, setQueue, error, setError };
 }
 
-function Shell({ children }: { children: ReactNode }) {
+function Shell({ children, variant }: { children: ReactNode; variant?: "board" | "patient" }) {
   return (
-    <div className="page">
+    <div className={`page${variant ? ` page-${variant}` : ""}`}>
       <header className="top">
-        <div>
-          <p className="eyebrow">CodeDreamer prototype</p>
-          <h1>MediQueue</h1>
-          <p className="muted">Clinic token and waiting-room tracker</p>
+        <div className="brand">
+          <div className="mark" aria-hidden="true">
+            MQ
+          </div>
+          <div>
+            <p className="eyebrow">CodeDreamer prototype</p>
+            <h1>MediQueue</h1>
+            <p className="muted">Clinic token and waiting-room tracker</p>
+          </div>
         </div>
         <nav>
-          <Link to="/">Reception</Link>
-          <Link to="/board">Queue board</Link>
-          <Link to="/patient/MQ-1009">Sample patient</Link>
+          <NavLink to="/" end>
+            Reception
+          </NavLink>
+          <NavLink to="/board">Queue board</NavLink>
+          <NavLink to="/patient/MQ-1009">Sample patient</NavLink>
         </nav>
       </header>
       {children}
@@ -101,12 +108,18 @@ function DeskPage() {
     <Shell>
       {error ? <p className="error">{error}</p> : null}
       {!queue ? (
-        <p>Loading clinic queue…</p>
+        <p className="loading">Loading clinic queue…</p>
       ) : (
         <main className="grid">
-          <section className="panel">
-            <h2>{queue.clinic.name}</h2>
-            <p className="muted">{queue.clinic.township}</p>
+          <section className="panel desk-panel">
+            <div className="clinic-head">
+              <div>
+                <p className="kicker">Today’s clinic</p>
+                <h2>{queue.clinic.name}</h2>
+                <p className="muted">{queue.clinic.township}</p>
+              </div>
+              <span className="live-pill">Live desk</span>
+            </div>
             <div className="now">
               <span>Now serving</span>
               <strong>{queue.nowServing ? queue.nowServing.number : "—"}</strong>
@@ -119,10 +132,14 @@ function DeskPage() {
               {queue.nowServing ? (
                 <>
                   <button onClick={() => run(() => markServed(queue.nowServing!.id))}>Mark served</button>
-                  <button onClick={() => run(() => skipToken(queue.nowServing!.id))}>Skip current</button>
+                  <button className="warn" onClick={() => run(() => skipToken(queue.nowServing!.id))}>
+                    Skip current
+                  </button>
                 </>
               ) : null}
-              <button onClick={() => run(resetQueue)}>Reset demo day</button>
+              <button className="ghost" onClick={() => run(resetQueue)}>
+                Reset demo day
+              </button>
             </div>
             <form onSubmit={onIssue} className="form">
               <h3>Issue next token</h3>
@@ -144,12 +161,16 @@ function DeskPage() {
             </form>
             {newestToken ? (
               <div className="ticket">
-                <p>
-                  Latest token <strong>{newestToken.number}</strong> · {newestToken.code}
-                </p>
-                <p>
-                  Patient link: <Link to={`/patient/${newestToken.code}`}>/patient/{newestToken.code}</Link>
-                </p>
+                <div className="ticket-copy">
+                  <p className="kicker">Latest token</p>
+                  <p>
+                    <strong className="ticket-number">{newestToken.number}</strong>
+                    <span className="token-code">{newestToken.code}</span>
+                  </p>
+                  <p>
+                    Patient link: <Link to={`/patient/${newestToken.code}`}>/patient/{newestToken.code}</Link>
+                  </p>
+                </div>
                 <img alt={`QR code for ${newestToken.code}`} src={`/api/patient/${newestToken.code}/qr`} />
               </div>
             ) : (
@@ -157,16 +178,24 @@ function DeskPage() {
             )}
           </section>
 
-          <section className="panel">
-            <h2>Waiting</h2>
+          <section className="panel queue-panel">
+            <div className="section-head">
+              <h2>Waiting</h2>
+              <span className="count-pill">{queue.waiting.length} in line</span>
+            </div>
             <TokenTable
               tokens={queue.waiting}
               empty="No patients waiting."
               actions={(token) => (
-                <button onClick={() => run(() => skipToken(token.id))}>Skip</button>
+                <button className="warn" onClick={() => run(() => skipToken(token.id))}>
+                  Skip
+                </button>
               )}
             />
-            <h3>Skipped</h3>
+            <div className="section-head">
+              <h3>Skipped</h3>
+              <span className="count-pill muted-pill">{queue.skipped.length}</span>
+            </div>
             <TokenTable
               tokens={queue.skipped}
               empty="No skipped tokens."
@@ -194,22 +223,26 @@ function DeskPage() {
 function BoardPage() {
   const { queue, error } = useQueue();
   return (
-    <Shell>
+    <Shell variant="board">
       {error ? <p className="error">{error}</p> : null}
       {!queue ? (
-        <p>Loading board…</p>
+        <p className="loading">Loading board…</p>
       ) : (
         <main className="board">
           <section className="panel hero">
-            <p>Now serving</p>
+            <p className="kicker">Now serving</p>
             <strong>{queue.nowServing ? queue.nowServing.number : "—"}</strong>
-            <span>{queue.clinic.name}</span>
+            <span>{queue.nowServing?.patientName ?? "Please wait"}</span>
+            <em>{queue.clinic.name}</em>
           </section>
           <section className="panel">
-            <h2>Up next</h2>
+            <div className="section-head">
+              <h2>Up next</h2>
+              <span className="count-pill">{queue.waiting.length} waiting</span>
+            </div>
             <ol className="upnext">
-              {queue.waiting.slice(0, 8).map((token) => (
-                <li key={token.id}>
+              {queue.waiting.slice(0, 8).map((token, index) => (
+                <li key={token.id} className={index === 0 ? "next-up" : undefined}>
                   <strong>{token.number}</strong>
                   <span>{token.patientName}</span>
                 </li>
@@ -247,17 +280,23 @@ function PatientPage() {
   }, [code]);
 
   return (
-    <Shell>
+    <Shell variant="patient">
       {error ? <p className="error">{error}</p> : null}
       {!view ? (
-        <p>Looking up token…</p>
+        <p className="loading">Looking up token…</p>
       ) : (
         <main className="panel patient">
           <p className="muted">{view.clinic.name}</p>
-          <h2>
-            Token {view.token.number}
-          </h2>
-          <p>
+          <div className="patient-token">
+            <div>
+              <p className="kicker">Your token</p>
+              <h2>
+                Token {view.token.number}
+              </h2>
+            </div>
+            <span className={`status-pill status-${view.token.status}`}>{labelStatus(view.token.status)}</span>
+          </div>
+          <p className="patient-meta">
             {view.token.patientName} · {view.token.reason}
           </p>
           <div className="now">
@@ -266,18 +305,21 @@ function PatientPage() {
           </div>
           <p className="status">Status: {labelStatus(view.token.status)}</p>
           {view.token.status === "waiting" ? (
-            <p>
+            <p className="wait-copy">
               {view.peopleAhead} patient{view.peopleAhead === 1 ? "" : "s"} ahead. Estimated wait about{" "}
               <strong>{view.estimatedWaitMinutes} minutes</strong>, based on an average consultation of{" "}
               {view.avgConsultMinutes} minutes.
             </p>
           ) : null}
-          {view.token.status === "serving" ? <p>Please come to the consultation room now.</p> : null}
-          {view.token.status === "served" ? <p>This visit is complete.</p> : null}
+          {view.token.status === "serving" ? <p className="wait-copy">Please come to the consultation room now.</p> : null}
+          {view.token.status === "served" ? <p className="wait-copy">This visit is complete.</p> : null}
           {view.token.status === "skipped" ? (
-            <p>This token was skipped. Ask reception to recall it when you return.</p>
+            <p className="wait-copy">This token was skipped. Ask reception to recall it when you return.</p>
           ) : null}
-          <img alt={`QR code for ${view.token.code}`} src={`/api/patient/${view.token.code}/qr`} />
+          <div className="qr-wrap">
+            <img alt={`QR code for ${view.token.code}`} src={`/api/patient/${view.token.code}/qr`} />
+            <p className="muted">{view.token.code}</p>
+          </div>
         </main>
       )}
     </Shell>
@@ -293,33 +335,23 @@ function TokenTable({
   empty: string;
   actions: (token: Token) => ReactNode;
 }) {
-  if (!tokens.length) return <p className="muted">{empty}</p>;
+  if (!tokens.length) return <p className="muted empty-note">{empty}</p>;
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Token</th>
-          <th>Patient</th>
-          <th>Reason</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        {tokens.map((token) => (
-          <tr key={token.id}>
-            <td>
-              {token.number}
-              <div>
-                <Link to={`/patient/${token.code}`}>{token.code}</Link>
-              </div>
-            </td>
-            <td>{token.patientName}</td>
-            <td>{token.reason}</td>
-            <td>{actions(token)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <ul className="token-list">
+      {tokens.map((token) => (
+        <li key={token.id}>
+          <div className="token-id">
+            <strong>{token.number}</strong>
+            <Link to={`/patient/${token.code}`}>{token.code}</Link>
+          </div>
+          <div className="token-person">
+            <span>{token.patientName}</span>
+            <small>{token.reason}</small>
+          </div>
+          <div className="token-action">{actions(token)}</div>
+        </li>
+      ))}
+    </ul>
   );
 }
 
