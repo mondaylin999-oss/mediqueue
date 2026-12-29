@@ -1,0 +1,154 @@
+{
+  "clinic": {
+    "name": "Shwe Mingalar Clinic",
+    "township": "Kamayut, Yangon",
+    "defaultConsultMinutes": 8
+  },
+  "nextNumber": 13,
+  "tokens": [
+    {
+      "id": "tok-1",
+      "number": 1,
+      "code": "MQ-1001",
+      "patientName": "Daw Khin Myint",
+      "phone": "09-250000001",
+      "reason": "Blood pressure check",
+      "status": "served",
+      "issuedMinutesAgo": 210,
+      "calledMinutesAgo": 198,
+      "closedMinutesAgo": 190
+    },
+    {
+      "id": "tok-2",
+      "number": 2,
+      "code": "MQ-1002",
+      "patientName": "U Aung Kyaw",
+      "phone": "09-250000002",
+      "reason": "Fever and cough",
+      "status": "served",
+      "issuedMinutesAgo": 195,
+      "calledMinutesAgo": 188,
+      "closedMinutesAgo": 179
+    },
+    {
+      "id": "tok-3",
+      "number": 3,
+      "code": "MQ-1003",
+      "patientName": "Ma Su Su Hlaing",
+      "phone": "09-250000003",
+      "reason": "Follow-up visit",
+      "status": "served",
+      "issuedMinutesAgo": 170,
+      "calledMinutesAgo": 160,
+      "closedMinutesAgo": 151
+    },
+    {
+      "id": "tok-4",
+      "number": 4,
+      "code": "MQ-1004",
+      "patientName": "Ko Min Thu",
+      "phone": "09-250000004",
+      "reason": "Stomach pain",
+      "status": "served",
+      "issuedMinutesAgo": 140,
+      "calledMinutesAgo": 128,
+      "closedMinutesAgo": 119
+    },
+    {
+      "id": "tok-5",
+      "number": 5,
+      "code": "MQ-1005",
+      "patientName": "Daw Mya Mya",
+      "phone": "09-250000005",
+      "reason": "Diabetes review",
+      "status": "served",
+      "issuedMinutesAgo": 110,
+      "calledMinutesAgo": 96,
+      "closedMinutesAgo": 88
+    },
+    {
+      "id": "tok-6",
+      "number": 6,
+      "code": "MQ-1006",
+      "patientName": "U Tin Win",
+      "phone": "09-250000006",
+      "reason": "Joint pain",
+      "status": "skipped",
+      "issuedMinutesAgo": 80,
+      "calledMinutesAgo": 70,
+      "closedMinutesAgo": 68
+    },
+    {
+      "id": "tok-7",
+      "number": 7,
+      "code": "MQ-1007",
+      "patientName": "Ma Hnin Ei",
+      "phone": "09-250000007",
+      "reason": "Antenatal check",
+      "status": "served",
+      "issuedMinutesAgo": 75,
+      "calledMinutesAgo": 62,
+      "closedMinutesAgo": 54
+    },
+    {
+      "id": "tok-8",
+      "number": 8,
+      "code": "MQ-1008",
+      "patientName": "Ko Zaw Lin",
+      "phone": "09-250000008",
+      "reason": "Wound dressing",
+      "status": "serving",
+      "issuedMinutesAgo": 48,
+      "calledMinutesAgo": 6,
+      "closedMinutesAgo": null
+    },
+    {
+      "id": "tok-9",
+      "number": 9,
+      "code": "MQ-1009",
+      "patientName": "Daw San San Aye",
+      "phone": "09-250000009",
+      "reason": "Elderly checkup",
+      "status": "waiting",
+      "issuedMinutesAgo": 40,
+      "calledMinutesAgo": null,
+      "closedMinutesAgo": null
+    },
+    {
+      "id": "tok-10",
+      "number": 10,
+      "code": "MQ-1010",
+      "patientName": "Mg Kaung Htet",
+      "phone": "09-250000010",
+      "reason": "Child fever",
+      "status": "waiting",
+      "issuedMinutesAgo": 28,
+      "calledMinutesAgo": null,
+      "closedMinutesAgo": null
+    },
+    {
+      "id": "tok-11",
+      "number": 11,
+      "code": "MQ-1011",
+      "patientName": "U Myo Min",
+      "phone": "09-250000011",
+      "reason": "Prescription refill",
+      "status": "waiting",
+      "issuedMinutesAgo": 16,
+      "calledMinutesAgo": null,
+      "closedMinutesAgo": null
+    },
+    {
+      "id": "tok-12",
+      "number": 12,
+      "code": "MQ-1012",
+      "patientName": "Ma Ei Phyu",
+      "phone": "09-250000012",
+      "reason": "Skin rash",
+      "status": "waiting",
+      "issuedMinutesAgo": 7,
+      "calledMinutesAgo": null,
+      "closedMinutesAgo": null
+    }
+  ]
+}

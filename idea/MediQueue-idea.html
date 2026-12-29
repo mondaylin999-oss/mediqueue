@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MediQueue idea · CodeDreamer Round 1</title>
+    <style>
+      @page { size: A4; margin: 18mm; }
+      body { font-family: "Segoe UI", sans-serif; color: #16302b; line-height: 1.45; }
+      h1 { margin: 0 0 4px; font-size: 28px; }
+      h2 { margin: 18px 0 6px; font-size: 16px; color: #155e75; }
+      p, li { font-size: 12.5px; }
+      .meta { color: #5d726c; margin-bottom: 12px; }
+      .box { border: 1px solid #d5e3de; border-radius: 10px; padding: 10px 12px; background: #f4faf8; }
+    </style>
+  </head>
+  <body>
+    <h1>MediQueue</h1>
+    <p class="meta">CodeDreamer Round 1 idea · Clinic token and appointment tracker · Prototype included</p>
+
+    <h2>The problem</h2>
+    <p>
+      Small private clinics in Yangon often hand out paper tokens. Patients, and the families waiting with elderly relatives,
+      sit for hours without knowing which number is being served or when their turn will come. Reception staff keep the queue
+      in a notebook, call numbers aloud, and have no simple daily record of waits or peak hours.
+    </p>
+
+    <h2>Who faces it</h2>
+    <ul>
+      <li>Patients at small neighbourhood clinics, including older people who cannot stand near the desk to watch the queue.</li>
+      <li>Family members waiting with those patients.</li>
+      <li>Clinic receptionists who issue tokens, skip no-shows, and recall patients who stepped out.</li>
+    </ul>
+
+    <h2>How the idea helps</h2>
+    <p>
+      MediQueue replaces the paper token with a numbered visit that the patient can follow on a phone. The receptionist still
+      runs the desk, but each action updates a live board and the patient's status page. People can wait with a clearer estimate
+      instead of guessing. At the end of the day the clinic can see how many patients were served, the average wait, and the peak hour.
+    </p>
+
+    <h2>What we plan to build</h2>
+    <div class="box">
+      <p>A working local prototype is included with this idea. The planned product has five parts:</p>
+      <ol>
+        <li>Reception issues the next token when a patient is registered.</li>
+        <li>A live queue board shows the number now serving and the upcoming tokens.</li>
+        <li>A patient status page, opened by link or QR code, shows the token, the number now serving, and an estimated wait from the average consultation time.</li>
+        <li>Reception can mark a visit served, skip a token, or recall a skipped token.</li>
+        <li>A daily summary shows patients served, average wait, and peak hour.</li>
+      </ol>
+    </div>
+
+    <h2>Prototype notes</h2>
+    <p>
+      The prototype runs locally with Node.js. It uses a React screen for reception, the waiting-room board, and the patient page,
+      plus a small Express server. Demo data for Shwe Mingalar Clinic is seeded so a reviewer can try the queue immediately.
+      There is no login wall. The estimate is based on today's average consultation time, and the demo covers one clinic and one room.
+    </p>
+    <p>
+      Round 2 would keep this same workflow, add a shareable clinic link, and leave the core path easy to open and test.
+    </p>
+  </body>
+</html>
